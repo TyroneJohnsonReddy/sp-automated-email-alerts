@@ -1,0 +1,5 @@
+snowflake-snowpark-python==1.33.0
+snowflake-snowpark-python[pandas]
+dotenv==0.9.9
+snowflake-cli==3.11.0
+openpyxl==3.0.10

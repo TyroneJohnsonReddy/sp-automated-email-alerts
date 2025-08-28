@@ -1,0 +1,30 @@
+definition_version: '2'
+
+mixins:
+  snowpark_shared:
+    artifacts:
+      - dest: source
+        src: app/
+    stage: ik_dev.automation.stg_automated_email_alerts
+
+entities:
+
+  sp_automated_email_alerts:
+    type: procedure
+    identifier:
+      name: sp_automated_email_alerts
+      schema: automation
+      database: ik_dev
+    handler: procedures.main
+    signature:
+      - name: "config_id"
+        type:  "number"
+    returns: string
+    external_access_integrations:
+      - smpt_access_integration
+    secrets:
+      cred: ik_dev.automation.smtp_integration_credentials
+    meta:
+      use_mixins:
+        - snowpark_shared
+
